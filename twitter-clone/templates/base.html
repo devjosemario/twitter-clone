@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Twitter Clone{% endblock %}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #15202b; color: #fff; }
+        .container { max-width: 600px; margin: 0 auto; padding: 0 15px; }
+        .navbar { background: #1a2942; border-bottom: 1px solid #2d3f55; padding: 12px 0; position: sticky; top: 0; z-index: 100; }
+        .navbar .container { display: flex; justify-content: space-between; align-items: center; }
+        .navbar a { color: #1da1f2; text-decoration: none; font-weight: bold; font-size: 20px; }
+        .navbar .nav-links a { color: #fff; margin-left: 15px; font-size: 14px; }
+        .navbar .nav-links a:hover { color: #1da1f2; }
+        .btn { padding: 8px 16px; border: none; border-radius: 20px; cursor: pointer; font-size: 14px; font-weight: bold; text-decoration: none; display: inline-block; }
+        .btn-primary { background: #1da1f2; color: #fff; }
+        .btn-primary:hover { background: #1991db; }
+        .btn-danger { background: #e0245e; color: #fff; }
+        .btn-outline { background: transparent; border: 1px solid #1da1f2; color: #1da1f2; }
+        .btn-outline:hover { background: rgba(29,161,242,0.1); }
+        .card { background: #1e2f45; border-radius: 12px; padding: 16px; margin-bottom: 12px; border: 1px solid #2d3f55; }
+        .alert { padding: 10px 15px; border-radius: 8px; margin-bottom: 15px; }
+        .alert-error { background: #e0245e22; border: 1px solid #e0245e; color: #e0245e; }
+        .alert-success { background: #17bf6322; border: 1px solid #17bf63; color: #17bf63; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; color: #8899a6; font-size: 14px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 10px 15px; background: #253341; border: 1px solid #2d3f55; border-radius: 8px; color: #fff; font-size: 14px; }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: #1da1f2; }
+        .avatar { width: 40px; height: 40px; border-radius: 50%; background: #1da1f2; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px; overflow: hidden; }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    {% if user.is_authenticated %}
+    <nav class="navbar">
+        <div class="container">
+            <a href="/">🐦 Twitter Clone</a>
+            <div class="nav-links">
+                <a href="/">Feed</a>
+                <a href="/accounts/profile/{{ user.username }}/">Perfil</a>
+                <a href="/accounts/logout/">Sair</a>
+            </div>
+        </div>
+    </nav>
+    {% endif %}
+    <div class="container" style="padding-top: 20px;">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {% if message.tags == 'error' %}alert-error{% else %}alert-success{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

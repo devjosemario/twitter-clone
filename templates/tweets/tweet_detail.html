@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Tweet - Twitter Clone{% endblock %}
+{% block content %}
+<a href="/" style="color: #1da1f2; text-decoration: none; display: block; margin-bottom: 15px;">← Voltar</a>
+
+<div class="card">
+    <div style="display: flex; gap: 12px;">
+        <a href="/accounts/profile/{{ tweet.author.username }}/">
+            <div class="avatar">
+                {% if tweet.author.avatar %}
+                    <img src="{{ tweet.author.avatar.url }}" alt="{{ tweet.author.username }}">
+                {% else %}
+                    {{ tweet.author.username|first|upper }}
+                {% endif %}
+            </div>
+        </a>
+        <div style="flex: 1;">
+            <a href="/accounts/profile/{{ tweet.author.username }}/" style="color: #fff; text-decoration: none; font-weight: bold;">
+                {{ tweet.author.get_full_name|default:tweet.author.username }}
+            </a>
+            <span style="color: #8899a6; font-size: 13px; margin-left: 5px;">@{{ tweet.author.username }}</span>
+            <p style="margin-top: 10px; font-size: 18px; line-height: 1.5;">{{ tweet.content }}</p>
+            <p style="color: #8899a6; font-size: 13px; margin-top: 10px;">{{ tweet.created_at|date:"d/m/Y H:i" }}</p>
+            <div style="display: flex; gap: 20px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #2d3f55;">
+                <a href="/tweet/{{ tweet.id }}/like/" style="color: #8899a6; text-decoration: none;">❤️ {{ tweet.get_likes_count }} curtidas</a>
+                <span style="color: #8899a6;">💬 {{ tweet.get_comments_count }} comentários</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <form method="post">
+        {% csrf_token %}
+        <textarea name="content" rows="2" maxlength="280" placeholder="Escreva um comentário..."
+            style="width: 100%; background: transparent; border: none; color: #fff; font-size: 15px; resize: none; outline: none;"></textarea>
+        <div style="display: flex; justify-content: flex-end; border-top: 1px solid #2d3f55; padding-top: 10px;">
+            <button type="submit" class="btn btn-primary">Comentar</button>
+        </div>
+    </form>
+</div>
+
+{% for comment in tweet.comments.all %}
+<div class="card">
+    <div style="display: flex; gap: 10px;">
+        <div class="avatar" style="width: 35px; height: 35px; font-size: 14px; flex-shrink: 0;">
+            {% if comment.author.avatar %}
+                <img src="{{ comment.author.avatar.url }}" alt="{{ comment.author.username }}">
+            {% else %}
+                {{ comment.author.username|first|upper }}
+            {% endif %}
+        </div>
+        <div>
+            <span style="font-weight: bold;">{{ comment.author.username }}</span>
+            <span style="color: #8899a6; font-size: 13px; margin-left: 5px;">{{ comment.created_at|date:"d/m H:i" }}</span>
+            <p style="margin-top: 5px;">{{ comment.content }}</p>
+        </div>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Login - Twitter Clone{% endblock %}
+{% block content %}
+<div style="max-width: 400px; margin: 60px auto;">
+    <div class="card">
+        <h1 style="text-align: center; color: #1da1f2; margin-bottom: 25px;">🐦 Twitter Clone</h1>
+        <h2 style="margin-bottom: 20px;">Entrar</h2>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Usuário</label>
+                <input type="text" name="username" required>
+            </div>
+            <div class="form-group">
+                <label>Senha</label>
+                <input type="password" name="password" required>
+            </div>
+            {% if form.errors %}
+                <div class="alert alert-error">Usuário ou senha inválidos.</div>
+            {% endif %}
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Entrar</button>
+        </form>
+        <p style="text-align: center; margin-top: 15px; color: #8899a6;">
+            Não tem conta? <a href="/accounts/register/" style="color: #1da1f2;">Cadastre-se</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

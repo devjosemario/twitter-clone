@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Feed - Twitter Clone{% endblock %}
+{% block content %}
+<div class="card">
+    <form method="post" action="/tweet/create/">
+        {% csrf_token %}
+        <div style="display: flex; gap: 12px; align-items: flex-start;">
+            <div class="avatar">
+                {% if user.avatar %}
+                    <img src="{{ user.avatar.url }}" alt="{{ user.username }}">
+                {% else %}
+                    {{ user.username|first|upper }}
+                {% endif %}
+            </div>
+            <div style="flex: 1;">
+                <textarea name="content" rows="3" maxlength="280" placeholder="O que está acontecendo?"
+                    style="width: 100%; background: transparent; border: none; color: #fff; font-size: 18px; resize: none; outline: none;"></textarea>
+                <div style="display: flex; justify-content: flex-end; border-top: 1px solid #2d3f55; padding-top: 10px;">
+                    <button type="submit" class="btn btn-primary">Tweetar</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+{% for tweet in tweets %}
+<div class="card">
+    <div style="display: flex; gap: 12px;">
+        <a href="/accounts/profile/{{ tweet.author.username }}/">
+            <div class="avatar">
+                {% if tweet.author.avatar %}
+                    <img src="{{ tweet.author.avatar.url }}" alt="{{ tweet.author.username }}">
+                {% else %}
+                    {{ tweet.author.username|first|upper }}
+                {% endif %}
+            </div>
+        </a>
+        <div style="flex: 1;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <a href="/accounts/profile/{{ tweet.author.username }}/" style="color: #fff; text-decoration: none; font-weight: bold;">
+                        {{ tweet.author.get_full_name|default:tweet.author.username }}
+                    </a>
+                    <span style="color: #8899a6; font-size: 13px; margin-left: 5px;">@{{ tweet.author.username }}</span>
+                </div>
+                {% if tweet.author == user %}
+                    <form method="post" action="/tweet/{{ tweet.id }}/delete/">
+                        {% csrf_token %}
+                        <button type="submit" style="background: none; border: none; color: #8899a6; cursor: pointer; font-size: 16px;">🗑</button>
+                    </form>
+                {% endif %}
+            </div>
+            <p style="margin-top: 8px; line-height: 1.5;">{{ tweet.content }}</p>
+            <div style="display: flex; gap: 20px; margin-top: 12px; color: #8899a6; font-size: 13px;">
+                <a href="/tweet/{{ tweet.id }}/like/" style="color: #8899a6; text-decoration: none;">❤️ {{ tweet.get_likes_count }}</a>
+                <a href="/tweet/{{ tweet.id }}/" style="color: #8899a6; text-decoration: none;">💬 {{ tweet.get_comments_count }}</a>
+                <span>{{ tweet.created_at|date:"d/m/Y H:i" }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% empty %}
+<div class="card" style="text-align: center; padding: 40px;">
+    <p style="color: #8899a6; font-size: 18px;">Seu feed está vazio.</p>
+    <p style="color: #8899a6; margin-top: 10px;">Siga pessoas para ver seus tweets aqui!</p>
+</div>
+{% endfor %}
+{% endblock %}
